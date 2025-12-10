@@ -11,6 +11,7 @@ import Habits from "./pages/Habits";
 import Gates from "./pages/Gates";
 import Rewards from "./pages/Rewards";
 import Customize from "./pages/Customize";
+import Supporters from "./pages/Supporters";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/gates" element={<Gates />} />
             <Route path="/rewards" element={<Rewards />} />
             <Route path="/customize" element={<Customize />} />
+            <Route path="/supporters" element={<Supporters />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

@@ -1,5 +1,5 @@
 import { NavLink } from "./NavLink";
-import { Swords, Target, Trophy, Zap } from "lucide-react";
+import { Swords, Target, Trophy, Zap, Crown } from "lucide-react";
 
 export const Navigation = () => {
   const navItems = [
@@ -7,6 +7,7 @@ export const Navigation = () => {
     { to: "/quests", label: "Quests", icon: Target },
     { to: "/habits", label: "Habits", icon: Trophy },
     { to: "/gates", label: "Gates", icon: Swords },
+    { to: "/supporters", label: "Hall", icon: Crown },
   ];
 
   return (
