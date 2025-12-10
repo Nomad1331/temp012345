@@ -3,16 +3,18 @@
 export interface CardFrame {
   id: string;
   name: string;
-  rarity: "Common" | "Rare" | "Epic" | "Legendary" | "Mythic";
+  rarity: "Common" | "Rare" | "Epic" | "Legendary" | "Mythic" | "Supporter";
   creditCost: number;
   unlocked: boolean;
+  supporterExclusive?: boolean; // Only unlockable via redemption code
+  supporterTierRequired?: "b_rank" | "a_rank" | "s_rank"; // Minimum tier required
   styles: {
     borderGradient: string;
     glowColor: string;
     glowIntensity: number;
     patternOpacity: number;
     cornerStyle: "sharp" | "rounded" | "ornate" | "geometric";
-    edgeStyle?: "sharp" | "flame" | "ice" | "shadow" | "ornate" | "electric" | "nature" | "cosmic" | "demon";
+    edgeStyle?: "sharp" | "flame" | "ice" | "shadow" | "ornate" | "electric" | "nature" | "cosmic" | "demon" | "monarch" | "guild";
     animation?: "pulse" | "shimmer" | "glow" | "particles" | "holographic";
     backgroundOverlay?: string;
     frameImage?: string;
@@ -278,6 +280,111 @@ export const CARD_FRAMES: CardFrame[] = [
   },
 ];
 
+// === SUPPORTER EXCLUSIVE FRAMES ===
+// These frames can ONLY be unlocked via redemption codes for B-Rank+ supporters
+
+export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
+  {
+    id: "monarch-frame",
+    name: "Shadow Monarch's Throne",
+    rarity: "Supporter",
+    creditCost: 0,
+    unlocked: false,
+    supporterExclusive: true,
+    supporterTierRequired: "b_rank",
+    styles: {
+      borderGradient: "from-violet-900 via-purple-600 to-violet-900",
+      glowColor: "hsl(270 90% 50%)",
+      glowIntensity: 1.0,
+      patternOpacity: 0.15,
+      cornerStyle: "ornate",
+      edgeStyle: "monarch",
+      animation: "particles",
+      backgroundOverlay: "radial-gradient(ellipse at 50% 30%, rgba(139, 92, 246, 0.4), rgba(30, 0, 50, 0.9))",
+      themeElements: {
+        type: "shadows",
+        color: "hsl(270 90% 60%)",
+      },
+    },
+  },
+  {
+    id: "guild-master-frame",
+    name: "Guild Master's Crest",
+    rarity: "Supporter",
+    creditCost: 0,
+    unlocked: false,
+    supporterExclusive: true,
+    supporterTierRequired: "b_rank",
+    styles: {
+      borderGradient: "from-amber-600 via-yellow-400 to-amber-600",
+      glowColor: "hsl(45 100% 55%)",
+      glowIntensity: 0.9,
+      patternOpacity: 0.12,
+      cornerStyle: "ornate",
+      edgeStyle: "guild",
+      animation: "shimmer",
+      backgroundOverlay: "linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(180, 120, 20, 0.15))",
+      themeElements: {
+        type: "energy",
+        color: "hsl(45 100% 65%)",
+      },
+    },
+  },
+  {
+    id: "national-hunter-frame",
+    name: "National Level Hunter",
+    rarity: "Supporter",
+    creditCost: 0,
+    unlocked: false,
+    supporterExclusive: true,
+    supporterTierRequired: "a_rank",
+    styles: {
+      borderGradient: "from-blue-700 via-cyan-400 to-blue-700",
+      glowColor: "hsl(200 100% 55%)",
+      glowIntensity: 1.0,
+      patternOpacity: 0.14,
+      cornerStyle: "geometric",
+      edgeStyle: "ornate",
+      animation: "holographic",
+      backgroundOverlay: "linear-gradient(180deg, rgba(59, 130, 246, 0.3), rgba(6, 182, 212, 0.2), transparent)",
+      themeElements: {
+        type: "stars",
+        color: "hsl(200 100% 70%)",
+      },
+    },
+  },
+  {
+    id: "sovereign-frame",
+    name: "Sovereign's Authority",
+    rarity: "Supporter",
+    creditCost: 0,
+    unlocked: false,
+    supporterExclusive: true,
+    supporterTierRequired: "s_rank",
+    styles: {
+      borderGradient: "from-rose-700 via-pink-400 to-fuchsia-600",
+      glowColor: "hsl(330 100% 60%)",
+      glowIntensity: 1.2,
+      patternOpacity: 0.18,
+      cornerStyle: "ornate",
+      edgeStyle: "monarch",
+      animation: "holographic",
+      backgroundOverlay: "conic-gradient(from 180deg, rgba(244, 63, 94, 0.3), rgba(236, 72, 153, 0.3), rgba(192, 38, 211, 0.3), rgba(244, 63, 94, 0.3))",
+      themeElements: {
+        type: "energy",
+        color: "hsl(330 100% 70%)",
+      },
+    },
+  },
+];
+
+// Combine all frames for lookup
+export const ALL_FRAMES: CardFrame[] = [...CARD_FRAMES, ...SUPPORTER_EXCLUSIVE_FRAMES];
+
+export const getFrameById = (id: string): CardFrame | undefined => {
+  return ALL_FRAMES.find(frame => frame.id === id);
+};
+
 export const getRarityColor = (rarity: CardFrame["rarity"]): string => {
   switch (rarity) {
     case "Common": return "text-gray-400";
@@ -285,5 +392,6 @@ export const getRarityColor = (rarity: CardFrame["rarity"]): string => {
     case "Epic": return "text-purple-400";
     case "Legendary": return "text-orange-400";
     case "Mythic": return "text-pink-400";
+    case "Supporter": return "text-emerald-400";
   }
 };

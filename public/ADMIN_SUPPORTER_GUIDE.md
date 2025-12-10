@@ -87,19 +87,21 @@ Thank you for supporting! ⚔️
 
 ---
 
-## 🎨 Frame IDs for B-Rank+
+## 🎨 EXCLUSIVE Supporter Frame IDs
 
-Use these in `unlocks_frame` field:
-- `fire-frame`
-- `ice-frame`
-- `shadow-frame`
-- `electric-frame`
-- `nature-frame`
-- `cosmic-frame`
-- `blood-frame`
-- `celestial-frame`
-- `demon-frame`
-- `emerald-frame`
+These frames are ONLY available to supporters (not purchasable with credits):
+
+| Frame ID | Name | Minimum Tier |
+|----------|------|--------------|
+| `monarch-frame` | Shadow Monarch's Throne | B-Rank |
+| `guild-master-frame` | Guild Master's Crest | B-Rank |
+| `national-hunter-frame` | National Level Hunter | A-Rank |
+| `sovereign-frame` | Sovereign's Authority | S-Rank |
+
+**Usage in `unlocks_frame` field:**
+- B-Rank supporters: Choose `monarch-frame` or `guild-master-frame`
+- A-Rank supporters: Can use any of the above + `national-hunter-frame`
+- S-Rank supporters: Can use any frame OR get a custom commissioned frame
 
 ---
 
