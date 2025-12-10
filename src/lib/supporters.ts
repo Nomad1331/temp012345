@@ -69,7 +69,7 @@ export const TIER_CONFIG: Record<SupporterTier, {
     borderColor: 'border-green-500/50',
     glowColor: 'shadow-green-500/30',
     icon: '⚔️',
-    minDonation: '$3',
+    minDonation: '$5',
   },
   c_rank: {
     name: 'C-Rank',
@@ -79,7 +79,7 @@ export const TIER_CONFIG: Record<SupporterTier, {
     borderColor: 'border-blue-500/50',
     glowColor: 'shadow-blue-500/30',
     icon: '🛡️',
-    minDonation: '$5',
+    minDonation: '$7',
   },
   b_rank: {
     name: 'B-Rank',
@@ -89,7 +89,7 @@ export const TIER_CONFIG: Record<SupporterTier, {
     borderColor: 'border-purple-500/50',
     glowColor: 'shadow-purple-500/30',
     icon: '💎',
-    minDonation: '$7',
+    minDonation: '$10',
   },
   a_rank: {
     name: 'A-Rank',
@@ -99,7 +99,7 @@ export const TIER_CONFIG: Record<SupporterTier, {
     borderColor: 'border-orange-500/50',
     glowColor: 'shadow-orange-500/30',
     icon: '👑',
-    minDonation: '$10',
+    minDonation: '$15',
   },
   s_rank: {
     name: 'S-Rank',
