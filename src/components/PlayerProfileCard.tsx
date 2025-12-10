@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlayerStats } from "@/lib/storage";
 import { Badge } from "@/components/ui/badge";
+import { getSupporterBenefits, TIER_CONFIG } from "@/lib/supporters";
 
 interface PlayerProfileCardProps {
   stats: PlayerStats;
@@ -22,6 +23,10 @@ export const PlayerProfileCard = ({ stats }: PlayerProfileCardProps) => {
   // Check if avatar is a custom image (base64 data URL) or a class ID
   const isCustomImage = stats.avatar?.startsWith("data:");
   const classEmoji = CLASS_EMOJIS[stats.avatar || "default"] || CLASS_EMOJIS.default;
+  
+  // Get supporter benefits
+  const supporterBenefits = getSupporterBenefits();
+  const tierConfig = supporterBenefits.tier ? TIER_CONFIG[supporterBenefits.tier] : null;
 
   return (
     <Card className="p-6 bg-gradient-to-br from-background via-background to-primary/5 border-primary/30 shadow-[0_0_30px_hsl(var(--primary)/0.15)] relative overflow-hidden">
@@ -52,12 +57,21 @@ export const PlayerProfileCard = ({ stats }: PlayerProfileCardProps) => {
         <div className="flex-1 space-y-3">
           {/* Name and Title */}
           <div>
-            <h3 className="text-2xl font-bold text-foreground font-cinzel tracking-wide">
-              {stats.name}
-            </h3>
-            {stats.title && (
+            <div className="flex items-center gap-2">
+              <h3 className="text-2xl font-bold text-foreground font-cinzel tracking-wide">
+                {stats.name}
+              </h3>
+              {/* Supporter Badge */}
+              {supporterBenefits.badge && tierConfig && (
+                <Badge className={`${tierConfig.bgColor} ${tierConfig.color} border ${tierConfig.borderColor} text-xs`}>
+                  {tierConfig.icon} {tierConfig.name}
+                </Badge>
+              )}
+            </div>
+            {/* Custom supporter title takes precedence */}
+            {(supporterBenefits.title || stats.title) && (
               <p className="text-sm text-secondary italic mt-1" style={{ textShadow: "0 0 10px hsl(var(--secondary) / 0.5)" }}>
-                「 {stats.title} 」
+                「 {supporterBenefits.title || stats.title} 」
               </p>
             )}
           </div>

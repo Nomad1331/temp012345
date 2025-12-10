@@ -10,7 +10,7 @@ import { FirstTimeSetup } from "@/components/FirstTimeSetup";
 import { TutorialModal } from "@/components/TutorialModal";
 import { PlayerProfileCard } from "@/components/PlayerProfileCard";
 import { ShareableStatsCard } from "@/components/ShareableStatsCard";
-import { Plus, Heart } from "lucide-react";
+import { Plus, Heart, Crown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { LevelUpAnimation } from "@/components/LevelUpAnimation";
 import { onLevelUp } from "@/hooks/usePlayerStats";
@@ -250,6 +250,15 @@ const Awakening = () => {
                 Support the Hunter
               </Button>
             </a>
+
+            <Button 
+              variant="outline" 
+              className="w-full gap-2 border-yellow-500/50 hover:bg-yellow-500/10 text-yellow-400 hover:text-yellow-400"
+              onClick={() => navigate("/supporters")}
+            >
+              <Crown className="w-4 h-4" />
+              Hall of Hunters
+            </Button>
           </div>
           <p className="text-center text-sm text-muted-foreground mt-4">
             The System uses me, and I use The System

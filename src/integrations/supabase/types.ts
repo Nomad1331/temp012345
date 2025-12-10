@@ -14,7 +14,139 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      custom_frames: {
+        Row: {
+          created_at: string | null
+          id: string
+          image_url: string | null
+          is_supporter_exclusive: boolean | null
+          name: string
+          rarity: string | null
+          supporter_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id: string
+          image_url?: string | null
+          is_supporter_exclusive?: boolean | null
+          name: string
+          rarity?: string | null
+          supporter_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          is_supporter_exclusive?: boolean | null
+          name?: string
+          rarity?: string | null
+          supporter_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "custom_frames_supporter_id_fkey"
+            columns: ["supporter_id"]
+            isOneToOne: false
+            referencedRelation: "supporters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      redemption_codes: {
+        Row: {
+          code: string
+          created_at: string | null
+          current_uses: number | null
+          expires_at: string | null
+          id: string
+          is_active: boolean | null
+          max_uses: number | null
+          supporter_id: string | null
+          tier: Database["public"]["Enums"]["supporter_tier"]
+          unlocks_badge: boolean | null
+          unlocks_frame: string | null
+          unlocks_title: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          current_uses?: number | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          max_uses?: number | null
+          supporter_id?: string | null
+          tier: Database["public"]["Enums"]["supporter_tier"]
+          unlocks_badge?: boolean | null
+          unlocks_frame?: string | null
+          unlocks_title?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          current_uses?: number | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          max_uses?: number | null
+          supporter_id?: string | null
+          tier?: Database["public"]["Enums"]["supporter_tier"]
+          unlocks_badge?: boolean | null
+          unlocks_frame?: string | null
+          unlocks_title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "redemption_codes_supporter_id_fkey"
+            columns: ["supporter_id"]
+            isOneToOne: false
+            referencedRelation: "supporters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      supporters: {
+        Row: {
+          created_at: string | null
+          custom_frame_id: string | null
+          custom_title: string | null
+          discord_username: string | null
+          display_order: number | null
+          hunter_name: string
+          id: string
+          is_visible: boolean | null
+          ko_fi_username: string | null
+          tier: Database["public"]["Enums"]["supporter_tier"]
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          custom_frame_id?: string | null
+          custom_title?: string | null
+          discord_username?: string | null
+          display_order?: number | null
+          hunter_name: string
+          id?: string
+          is_visible?: boolean | null
+          ko_fi_username?: string | null
+          tier?: Database["public"]["Enums"]["supporter_tier"]
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          custom_frame_id?: string | null
+          custom_title?: string | null
+          discord_username?: string | null
+          display_order?: number | null
+          hunter_name?: string
+          id?: string
+          is_visible?: boolean | null
+          ko_fi_username?: string | null
+          tier?: Database["public"]["Enums"]["supporter_tier"]
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +155,13 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      supporter_tier:
+        | "e_rank"
+        | "d_rank"
+        | "c_rank"
+        | "b_rank"
+        | "a_rank"
+        | "s_rank"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +288,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      supporter_tier: [
+        "e_rank",
+        "d_rank",
+        "c_rank",
+        "b_rank",
+        "a_rank",
+        "s_rank",
+      ],
+    },
   },
 } as const

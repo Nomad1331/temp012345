@@ -1,6 +1,50 @@
 # CHANGELOG
 
 All notable changes to the Solo Leveling System will be documented in this file.
+
+## [1.20.0] - 2025-12-10
+
+### Added
+- **Supabase Integration**: Connected personal Supabase project for cloud features
+  - Database tables: `supporters`, `redemption_codes`, `custom_frames`
+  - RLS policies for secure public access
+  
+- **Hall of Hunters Page** (`/supporters`): New page showcasing supporters
+  - Hunter Cards Gallery design with tier-based styling
+  - Supporters grouped by tier (S-Rank to E-Rank)
+  - Each card shows hunter name, custom title, tier badge
+  - Responsive grid layout
+  - Crown navigation icon added to navbar
+  
+- **Supporter Tier System**: Six tiers with unique benefits
+  - E-Rank ($2): Badge of appreciation
+  - D-Rank ($3): Supporter badge
+  - C-Rank ($5): Badge + Hall of Fame listing
+  - B-Rank ($7): Badge + Exclusive "Supporter" frame
+  - A-Rank ($10): All above + Custom title
+  - S-Rank ($20-25): All above + Custom frame designed for them
+  
+- **Code Redemption System**: Unlock supporter benefits via codes
+  - Modal component for entering redemption codes
+  - Validates codes against Supabase database
+  - Stores unlocked benefits in localStorage
+  - Supports: badges, exclusive frames, custom titles
+  
+- **Supporter Badge Display**: Badges show on PlayerProfileCard
+  - Tier-colored badge next to player name
+  - Custom supporter titles override default title
+  
+- **Hall of Hunters Link**: Added to Awakening page statistics section
+
+### Technical
+- Created `src/lib/supporters.ts` for supporter types and utilities
+- Created `src/hooks/useSupporters.ts` for fetching supporters from Supabase
+- Created `src/hooks/useCodeRedemption.ts` for code validation logic
+- Created `src/components/SupporterCard.tsx` for individual supporter display
+- Created `src/components/CodeRedemptionModal.tsx` for code entry UI
+- Created `src/pages/Supporters.tsx` for Hall of Hunters page
+- Added `@supabase/supabase-js` dependency
+
 ## [1.19.1] - 2025-12-09
 
 ### Fixed
