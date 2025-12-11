@@ -93,15 +93,15 @@ These frames are ONLY available to supporters (not purchasable with credits):
 
 | Frame ID | Name | Minimum Tier |
 |----------|------|--------------|
-| `monarch-frame` | Shadow Monarch's Throne | B-Rank |
 | `guild-master-frame` | Guild Master's Crest | B-Rank |
-| `national-hunter-frame` | National Level Hunter | A-Rank |
-| `sovereign-frame` | Sovereign's Authority | S-Rank |
+| `national-hunter-frame` | National Level Hunter | B-Rank |
+| `sovereign-frame` | Sovereign's Authority | A-Rank |
+| `monarch-frame` | Shadow Monarch's Throne | S-Rank |
 
 **Usage in `unlocks_frame` field:**
-- B-Rank supporters: Choose `monarch-frame` or `guild-master-frame`
-- A-Rank supporters: Can use any of the above + `national-hunter-frame`
-- S-Rank supporters: Can use any frame OR get a custom commissioned frame
+- B-Rank supporters: Choose `guild-master-frame` or `national-hunter-frame`
+- A-Rank supporters: Can use any of the above + `sovereign-frame`
+- S-Rank supporters: Can use any frame + `monarch-frame` OR get a custom commissioned frame
 
 ---
 
