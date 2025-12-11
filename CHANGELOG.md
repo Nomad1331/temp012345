@@ -2,6 +2,20 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.20.1] - 2025-12-11
+
+### Changed
+- **Regenerated Supporter Frames**: Regenerated Shadow Monarch's Throne and Sovereign's Authority frames
+  - Shadow Monarch's Throne: New rectangular purple/violet frame with elegant decorative elements
+  - Sovereign's Authority: New rectangular dark gold/bronze frame with crimson gems and sharp corners (removed Age of Empires/curvy aesthetic)
+- **Supporter Frames Order**: Reordered SUPPORTER_EXCLUSIVE_FRAMES from B-Rank to S-Rank
+  - B-Rank: Guild Master's Crest, National Level Hunter
+  - A-Rank: Sovereign's Authority
+  - S-Rank: Shadow Monarch's Throne
+
+### Technical
+- Updated frame styles in `src/lib/cardFrames.ts` - cornerStyle changed to "sharp" for Sovereign's Authority
+
 ## [1.20.0] - 2025-12-10
 
 ### Added

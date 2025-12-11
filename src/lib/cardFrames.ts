@@ -282,33 +282,10 @@ export const CARD_FRAMES: CardFrame[] = [
 
 // === SUPPORTER EXCLUSIVE FRAMES ===
 // These frames can ONLY be unlocked via redemption codes for B-Rank+ supporters
+// Ordered from B-Rank to S-Rank
 
 export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
-  {
-    id: "monarch-frame",
-    name: "Shadow Monarch's Throne",
-    rarity: "Supporter",
-    creditCost: 0,
-    unlocked: false,
-    supporterExclusive: true,
-    supporterTierRequired: "s_rank",
-    styles: {
-      borderGradient: "from-violet-900 via-purple-600 to-violet-900",
-      glowColor: "hsl(270 90% 50%)",
-      glowIntensity: 1.0,
-      patternOpacity: 0.15,
-      cornerStyle: "ornate",
-      edgeStyle: "monarch",
-      animation: "particles",
-      backgroundOverlay: "radial-gradient(ellipse at 50% 30%, rgba(139, 92, 246, 0.4), rgba(30, 0, 50, 0.9))",
-      frameImage: "monarch-frame",
-      frameInset: { top: -8, right: -10, bottom: -8, left: -10 },
-      themeElements: {
-        type: "shadows",
-        color: "hsl(270 90% 60%)",
-      },
-    },
-  },
+  // B-Rank Frames
   {
     id: "guild-master-frame",
     name: "Guild Master's Crest",
@@ -359,6 +336,7 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       },
     },
   },
+  // A-Rank Frame
   {
     id: "sovereign-frame",
     name: "Sovereign's Authority",
@@ -372,7 +350,7 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       glowColor: "hsl(45 100% 50%)",
       glowIntensity: 1.2,
       patternOpacity: 0.18,
-      cornerStyle: "ornate",
+      cornerStyle: "sharp",
       edgeStyle: "monarch",
       animation: "holographic",
       backgroundOverlay: "radial-gradient(ellipse at 50% 30%, rgba(180, 140, 20, 0.3), rgba(100, 50, 20, 0.4), rgba(20, 10, 5, 0.9))",
@@ -381,6 +359,32 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       themeElements: {
         type: "energy",
         color: "hsl(45 100% 55%)",
+      },
+    },
+  },
+  // S-Rank Frame
+  {
+    id: "monarch-frame",
+    name: "Shadow Monarch's Throne",
+    rarity: "Supporter",
+    creditCost: 0,
+    unlocked: false,
+    supporterExclusive: true,
+    supporterTierRequired: "s_rank",
+    styles: {
+      borderGradient: "from-violet-900 via-purple-600 to-violet-900",
+      glowColor: "hsl(270 90% 50%)",
+      glowIntensity: 1.0,
+      patternOpacity: 0.15,
+      cornerStyle: "ornate",
+      edgeStyle: "monarch",
+      animation: "particles",
+      backgroundOverlay: "radial-gradient(ellipse at 50% 30%, rgba(139, 92, 246, 0.4), rgba(30, 0, 50, 0.9))",
+      frameImage: "monarch-frame",
+      frameInset: { top: -8, right: -10, bottom: -8, left: -10 },
+      themeElements: {
+        type: "shadows",
+        color: "hsl(270 90% 60%)",
       },
     },
   },
