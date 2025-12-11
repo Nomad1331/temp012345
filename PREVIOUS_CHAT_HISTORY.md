@@ -160,12 +160,16 @@ Contains:
 
 All frame images are stored in: `src/assets/frames/`
 
-Files:
-- `monarch-frame.png` (S-Rank exclusive)
-- `guild-master-frame.png` (B-Rank exclusive)
-- `national-hunter-frame.png` (B-Rank exclusive)
-- `sovereign-frame.png` (A-Rank exclusive)
-- Plus all regular frames (fire, ice, shadow, etc.)
+**Supporter Exclusive Frames (user-edited with transparent centers):**
+- `monarch-frame.png` (S-Rank exclusive) - Purple/violet frame with ornate corners
+- `sovereign-frame.png` (A-Rank exclusive) - Gold frame with crown and crimson gems
+- `guild-master-frame.png` (B-Rank exclusive) - Golden ornate frame with shield emblems
+- `national-hunter-frame.png` (B-Rank exclusive) - Blue frame with purple ribbons, star motif
+
+**Regular Shop Frames:**
+- Plus all regular frames (fire, ice, shadow, emerald, electric, cosmic, etc.)
+
+**Important:** All supporter exclusive frames have transparent centers edited by the user to properly overlay on the stats card without obscuring content.
 
 ---
 

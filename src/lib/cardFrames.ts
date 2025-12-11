@@ -304,7 +304,7 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       animation: "shimmer",
       backgroundOverlay: "linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(180, 120, 20, 0.15))",
       frameImage: "guild-master-frame",
-      frameInset: { top: -6, right: -8, bottom: -6, left: -8 },
+      frameInset: { top: -14, right: -16, bottom: -14, left: -16 },
       themeElements: {
         type: "energy",
         color: "hsl(45 100% 65%)",

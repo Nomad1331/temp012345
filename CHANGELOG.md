@@ -2,6 +2,19 @@
 
 All notable changes to the Solo Leveling System will be documented in this file.
 
+## [1.20.2] - 2025-12-11
+
+### Changed
+- **Replaced Sovereign's Authority and Shadow Monarch's Throne frames**: Used user-edited versions with transparent centers
+  - Both frames now have custom transparent centers that don't overlay card content
+- **Increased Guild Master's Crest frame size**: Enlarged frame inset from -6/-8 to -14/-16 to better fit the stats card
+- **Removed blur from locked supporter frames**: Locked frames are now clearly visible with only a dark overlay
+  - Kept lock icon and "[X]-Rank+ Required" text for clarity
+
+### Technical
+- Updated `src/components/CardFrameShop.tsx` - removed `backdrop-blur-[2px]` from locked exclusive frames
+- Updated `src/lib/cardFrames.ts` - Guild Master's Crest frameInset increased
+
 ## [1.20.1] - 2025-12-11
 
 ### Changed

@@ -200,7 +200,7 @@ export const CardFrameShop = () => {
                       <StatsCardFrame stats={stats} frameId={frame.id} />
                     </div>
                     {!isUnlocked && (
-                      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex flex-col items-center justify-center rounded-lg gap-2">
+                      <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center rounded-lg gap-2">
                         <Lock className="w-10 h-10 text-amber-400/60" />
                         <span className={`text-sm font-medium ${tierInfo.color}`}>
                           {tierInfo.name} Required
