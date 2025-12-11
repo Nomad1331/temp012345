@@ -8,6 +8,9 @@ All notable changes to the Solo Leveling System will be documented in this file.
 - **Regenerated Supporter Frames**: Regenerated Shadow Monarch's Throne and Sovereign's Authority frames
   - Shadow Monarch's Throne: New rectangular purple/violet frame with elegant decorative elements
   - Sovereign's Authority: New rectangular dark gold/bronze frame with crimson gems and sharp corners (removed Age of Empires/curvy aesthetic)
+- **Replaced Guild Master's Crest and National Level Hunter frames**: Used user-edited versions with transparent centers
+  - Guild Master's Crest: Golden ornate frame with shield emblems and transparent center
+  - National Level Hunter: Blue frame with purple ribbons, star motif, and transparent center
 - **Supporter Frames Order**: Reordered SUPPORTER_EXCLUSIVE_FRAMES from B-Rank to S-Rank
   - B-Rank: Guild Master's Crest, National Level Hunter
   - A-Rank: Sovereign's Authority
