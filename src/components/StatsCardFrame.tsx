@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import type { PlayerStats } from "@/lib/storage";
-import { CARD_FRAMES } from "@/lib/cardFrames";
+import { ALL_FRAMES } from "@/lib/cardFrames";
 import { useRef, useEffect } from "react";
 
 // Import frame images
@@ -14,6 +14,11 @@ import demonFrame from "@/assets/frames/demon-frame.png";
 import bloodFrame from "@/assets/frames/blood-frame.png";
 import celestialFrame from "@/assets/frames/celestial-frame.png";
 import emeraldFrame from "@/assets/frames/emerald-frame.png";
+// Supporter exclusive frames
+import monarchFrame from "@/assets/frames/monarch-frame.png";
+import guildMasterFrame from "@/assets/frames/guild-master-frame.png";
+import nationalHunterFrame from "@/assets/frames/national-hunter-frame.png";
+import sovereignFrame from "@/assets/frames/sovereign-frame.png";
 
 const FRAME_IMAGES: Record<string, string> = {
   "ice-frame": iceFrame,
@@ -26,6 +31,11 @@ const FRAME_IMAGES: Record<string, string> = {
   "blood-frame": bloodFrame,
   "celestial-frame": celestialFrame,
   "emerald-frame": emeraldFrame,
+  // Supporter exclusive
+  "monarch-frame": monarchFrame,
+  "guild-master-frame": guildMasterFrame,
+  "national-hunter-frame": nationalHunterFrame,
+  "sovereign-frame": sovereignFrame,
 };
 
 interface StatsCardFrameProps {
@@ -55,7 +65,7 @@ const AVATAR_BACKGROUNDS: Record<string, string> = {
 
 export const StatsCardFrame = ({ stats, frameId }: StatsCardFrameProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const frame = CARD_FRAMES.find((f) => f.id === (frameId || stats.selectedCardFrame)) || CARD_FRAMES[0];
+  const frame = ALL_FRAMES.find((f) => f.id === (frameId || stats.selectedCardFrame)) || ALL_FRAMES[0];
   const avatarEmoji = AVATAR_EMOJIS[stats.avatar || "default"];
   const avatarBackground = AVATAR_BACKGROUNDS[stats.avatar || "default"];
   const totalPower = stats.strength + stats.agility + stats.intelligence + stats.vitality + stats.sense;

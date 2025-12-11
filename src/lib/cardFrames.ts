@@ -301,6 +301,8 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       edgeStyle: "monarch",
       animation: "particles",
       backgroundOverlay: "radial-gradient(ellipse at 50% 30%, rgba(139, 92, 246, 0.4), rgba(30, 0, 50, 0.9))",
+      frameImage: "monarch-frame",
+      frameInset: { top: -8, right: -10, bottom: -8, left: -10 },
       themeElements: {
         type: "shadows",
         color: "hsl(270 90% 60%)",
@@ -324,6 +326,8 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       edgeStyle: "guild",
       animation: "shimmer",
       backgroundOverlay: "linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(180, 120, 20, 0.15))",
+      frameImage: "guild-master-frame",
+      frameInset: { top: -6, right: -8, bottom: -6, left: -8 },
       themeElements: {
         type: "energy",
         color: "hsl(45 100% 65%)",
@@ -347,6 +351,8 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       edgeStyle: "ornate",
       animation: "holographic",
       backgroundOverlay: "linear-gradient(180deg, rgba(59, 130, 246, 0.3), rgba(6, 182, 212, 0.2), transparent)",
+      frameImage: "national-hunter-frame",
+      frameInset: { top: -6, right: -8, bottom: -6, left: -8 },
       themeElements: {
         type: "stars",
         color: "hsl(200 100% 70%)",
@@ -370,6 +376,8 @@ export const SUPPORTER_EXCLUSIVE_FRAMES: CardFrame[] = [
       edgeStyle: "monarch",
       animation: "holographic",
       backgroundOverlay: "conic-gradient(from 180deg, rgba(244, 63, 94, 0.3), rgba(236, 72, 153, 0.3), rgba(192, 38, 211, 0.3), rgba(244, 63, 94, 0.3))",
+      frameImage: "sovereign-frame",
+      frameInset: { top: -8, right: -10, bottom: -8, left: -10 },
       themeElements: {
         type: "energy",
         color: "hsl(330 100% 70%)",
